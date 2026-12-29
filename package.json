@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit && npm run typecheck --prefix packages/docs-mcp",
+    "typecheck": "next typegen && tsc --noEmit && tsc -p tests/tsconfig.json --noEmit && npm run typecheck --prefix packages/docs-mcp",
     "test": "node --import tsx --test tests/search.test.ts tests/urls.test.ts tests/mcp-tools.test.ts && node --test tests/tutorial-pages.test.mjs",
     "mcp": "npm start --prefix packages/docs-mcp",
     "build:index": "npm run build:index --prefix packages/docs-mcp"
