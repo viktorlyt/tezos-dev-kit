@@ -1,6 +1,6 @@
-export const REPO_URL = "<REPO_URL>";
+export const REPO_URL = "https://github.com/viktorlyt/tezos-dev-kit";
 
-export const LIVE_DEMO_URL = "<LIVE_DEMO_URL>";
+export const LIVE_DEMO_URL = "https://tezos-dev-kit.vercel.app/";
 
 export const SITE_NAME = "tezos-dev-kit";
 

@@ -103,7 +103,8 @@ export default function McpPage() {
       <h2>Run it locally</h2>
       <StaticCodeBlock
         code={`npm install
-npm run build:index --workspace=packages/docs-mcp
+npm install --prefix packages/docs-mcp
+npm run build:index
 npm run mcp`}
         language="bash"
       />

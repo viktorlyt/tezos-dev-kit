@@ -2,9 +2,11 @@
 
 A small open-source kit that helps TypeScript and Next.js developers start building on Etherlink and Tezos.
 
-Live demo: `<LIVE_DEMO_URL>`
+Live demo: [https://tezos-dev-kit.vercel.app/](https://tezos-dev-kit.vercel.app/)
 
-Repository: `<REPO_URL>` (replace the placeholder in [`lib/site.ts`](lib/site.ts))
+Repository: [https://github.com/viktorlyt/tezos-dev-kit](https://github.com/viktorlyt/tezos-dev-kit)
+
+[Grant proposal](docs/proposal.pdf)
 
 ## What this proof of concept includes
 
@@ -21,8 +23,6 @@ The grant proposal is for turning this proof of concept into a full kit over 6 m
 - A full tutorial path for Tezos L1 with Taquito
 - Starter examples for minting tokens and NFTs and accepting payments
 - An npm release of the docs MCP server
-
-`docs/proposal.pdf` may be added later.
 
 ## Run the site locally
 
