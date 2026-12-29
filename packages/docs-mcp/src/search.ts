@@ -31,27 +31,62 @@ function countMatches(haystack: string, tokens: string[]): number {
   return tokens.reduce((total, token) => total + (hasToken(haystack, token) ? 1 : 0), 0);
 }
 
+export function stripMarkdown(text: string): string {
+  return text
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/^[ \t]*(```|~~~).*$/gm, " ")
+    .replace(/^[ \t]*:::.*$/gm, " ")
+    .replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm, "")
+    .replace(/^[ \t]*>[ \t]?/gm, "")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/`+([^`]+)`+/g, "$1")
+    .replace(/(\*\*|__)(.+?)\1/g, "$2")
+    .replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?!\w)/g, "$1$2")
+    .replace(/(^|[^\w])_([^_\s][^_]*?)_(?!\w)/g, "$1$2")
+    .replace(/~~(.+?)~~/g, "$1")
+    .replace(/<InlineCopy\s+code=\{?["']([^"']+)["']\}?\s*\/>/g, "$1")
+    .replace(/\{["']([^"']+)["']\}/g, "$1")
+    .replace(/<\/?[a-zA-Z][^>]*>/g, " ");
+}
+
 export function snippetFor(text: string, query: string, radius = 180): string {
-  const compact = text.replace(/\s+/g, " ").trim();
+  const compact = stripMarkdown(text).replace(/\s+/g, " ").trim();
   if (!compact) {
     return "";
   }
-  const lower = compact.toLowerCase();
   const tokens = tokenize(query);
-  const index = tokens
-    .map((token) => lower.indexOf(token))
-    .filter((value) => value >= 0)
-    .sort((a, b) => a - b)[0];
+  const match =
+    tokens.length > 0
+      ? new RegExp(`(^|[^a-z0-9])(${tokens.join("|")})(?=[^a-z0-9]|$)`, "i").exec(
+          compact,
+        )
+      : null;
 
-  if (index === undefined) {
-    return compact.slice(0, radius * 2);
+  const center = match
+    ? match.index + (match[1]?.length ?? 0) + Math.floor((match[2]?.length ?? 0) / 2)
+    : radius;
+
+  let start = Math.max(0, center - radius);
+  let end = Math.min(compact.length, start + radius * 2);
+  start = Math.max(0, end - radius * 2);
+
+  if (start > 0 && compact[start - 1] !== " ") {
+    const next = compact.indexOf(" ", start);
+    if (next !== -1 && next < center) {
+      start = next + 1;
+    }
+  }
+  if (end < compact.length && compact[end] !== " ") {
+    const previous = compact.lastIndexOf(" ", end);
+    if (previous > start && previous > center) {
+      end = previous;
+    }
   }
 
-  const start = Math.max(0, index - radius);
-  const end = Math.min(compact.length, index + radius);
   const prefix = start > 0 ? "…" : "";
   const suffix = end < compact.length ? "…" : "";
-  return `${prefix}${compact.slice(start, end)}${suffix}`;
+  return `${prefix}${compact.slice(start, end).trim()}${suffix}`;
 }
 
 export function scoreSection(section: DocSection, query: string): number {

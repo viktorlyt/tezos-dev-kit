@@ -2,17 +2,34 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NAV_LINKS, REPO_URL, SITE_NAME } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
       <div className="site-shell flex items-center justify-between gap-4 py-4">
-        <Link href="/" className="font-serif text-xl tracking-tight text-text">
+        <Link
+          href="/"
+          className="font-serif text-xl tracking-tight text-text"
+          onClick={() => setOpen(false)}
+        >
           {SITE_NAME}
         </Link>
 
@@ -65,7 +82,11 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <a href={REPO_URL} className="text-teal">
+          <a
+            href={REPO_URL}
+            className="text-teal"
+            onClick={() => setOpen(false)}
+          >
             GitHub
           </a>
         </nav>

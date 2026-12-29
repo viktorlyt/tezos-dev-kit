@@ -1,3 +1,11 @@
+const { existsSync } = require("node:fs");
+const { join } = require("node:path");
+
+const envFile = join(__dirname, ".env");
+if (existsSync(envFile)) {
+  process.loadEnvFile(envFile);
+}
+
 require("@nomicfoundation/hardhat-ethers");
 
 /** @type {import("hardhat/config").HardhatUserConfig} */

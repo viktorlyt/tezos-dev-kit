@@ -6,9 +6,10 @@ This proof of concept runs locally over stdio. It is not hosted on Vercel.
 
 ```bash
 npm install
-npm run build:index
 npm start
 ```
+
+The docs index is already included in `data/index.json`. Rebuilding it with `npm run build:index` is optional. If a refresh fails and a valid live index already exists, the existing index is kept.
 
 Tools:
 

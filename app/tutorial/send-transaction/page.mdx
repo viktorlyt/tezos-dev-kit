@@ -47,7 +47,12 @@ export function SendXtz() {
       >
         Send 0.001 XTZ
       </button>
-      {send.error ? <p role="alert">{send.error.message}</p> : null}
+      {send.error ? (
+        <p role="alert">
+          {("shortMessage" in send.error && send.error.shortMessage) ||
+            send.error.message}
+        </p>
+      ) : null}
       {send.data ? (
         <a
           href={`https://shadownet.explorer.etherlink.com/tx/${send.data}`}
