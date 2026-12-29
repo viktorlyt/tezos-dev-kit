@@ -1,0 +1,78 @@
+export const metadata = {
+  title: "Read a contract",
+};
+
+# Read a contract
+
+Reading does not create a transaction. Etherlink EVM supports `eth_chainId`, `eth_blockNumber`, and `eth_call`, so a Next.js app can read public chain data and contract state with viem.
+
+This page uses the ERC-20 example address from the official sending-transactions docs: `0xb4cB11018194D60B452CAF92a4A656A99E7D0145` on Shadownet. A live read of that contract currently returns the name `MyToken`, the symbol `MTK`, and `18` decimals.
+
+## Steps
+
+1. Create a viem public client for Shadownet.
+
+```ts
+import { createPublicClient, http } from "viem";
+import { etherlinkShadownetTestnet } from "viem/chains";
+
+export const publicClient = createPublicClient({
+  chain: etherlinkShadownetTestnet,
+  transport: http(),
+});
+```
+
+2. Read the chain id and latest block number.
+
+```ts
+const chainId = await publicClient.getChainId();
+const blockNumber = await publicClient.getBlockNumber();
+
+console.log({ chainId, blockNumber });
+```
+
+`getChainId()` should return `127823` when the RPC is Etherlink Shadownet.
+
+3. Read the ERC-20 `name`, `symbol`, and `decimals` entrypoints with `eth_call`.
+
+```ts
+const erc20Abi = [
+  {
+    type: "function",
+    name: "name",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ type: "string" }],
+  },
+  {
+    type: "function",
+    name: "symbol",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ type: "string" }],
+  },
+  {
+    type: "function",
+    name: "decimals",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ type: "uint8" }],
+  },
+] as const;
+
+const token = "0xb4cB11018194D60B452CAF92a4A656A99E7D0145";
+
+const [name, symbol, decimals] = await Promise.all([
+  publicClient.readContract({ address: token, abi: erc20Abi, functionName: "name" }),
+  publicClient.readContract({ address: token, abi: erc20Abi, functionName: "symbol" }),
+  publicClient.readContract({ address: token, abi: erc20Abi, functionName: "decimals" }),
+]);
+
+console.log({ name, symbol, decimals });
+```
+
+4. If the public RPC is unavailable, catch the error and show a message. Do not assume the request will always succeed; the public endpoints are rate-limited.
+
+The [live demo](/demo) reads the Shadownet chain id and latest block number from the same public RPC.
+
+<DocsLink href="https://docs.etherlink.com/evm/developing/transactions" />

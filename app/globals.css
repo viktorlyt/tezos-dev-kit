@@ -1,26 +1,203 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #101614;
+  --ink-soft: #18211e;
+  --panel: #1c2824;
+  --line: rgba(214, 232, 223, 0.12);
+  --text: #f3efe6;
+  --muted: #b7c4bc;
+  --teal: #3dcfb6;
+  --teal-deep: #1f8f7c;
+  --sand: #e7d7b8;
+  --danger: #f0a3a3;
+  --ok: #9ee0b8;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-teal: var(--teal);
+  --color-sand: var(--sand);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(61, 207, 182, 0.12), transparent 55%),
+    radial-gradient(900px 400px at 100% 0%, rgba(231, 215, 184, 0.08), transparent 50%),
+    var(--ink);
+  color: var(--text);
+  font-family: var(--font-source-sans), "Source Sans 3", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+.site-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .site-shell {
+    width: min(1120px, calc(100% - 3rem));
+  }
+}
+
+.prose-kit,
+main,
+article {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.prose-kit a,
+.prose-kit code:not(pre code) {
+  overflow-wrap: anywhere;
+}
+
+.prose-kit h1,
+.prose-kit h2,
+.prose-kit h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.prose-kit h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 1rem;
+}
+
+.prose-kit h2 {
+  font-size: 1.45rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.prose-kit h3 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.prose-kit p,
+.prose-kit li {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.prose-kit p {
+  margin: 0 0 1rem;
+}
+
+.prose-kit ul,
+.prose-kit ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.prose-kit a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.prose-kit code:not(pre code) {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  background: rgba(61, 207, 182, 0.1);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding: 0.08rem 0.35rem;
+  color: var(--sand);
+}
+
+.prose-kit table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.25rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-kit th,
+.prose-kit td {
+  border: 1px solid var(--line);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.code-block {
+  position: relative;
+  margin: 0 0 1.25rem;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.code-block pre {
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  background: #0b100e;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 1rem 4.75rem 1rem 1rem;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #e8f4ee;
+}
+
+.code-block code {
+  font-family: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.copy-button {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  border: 1px solid var(--line);
+  background: rgba(16, 22, 20, 0.92);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: var(--teal);
 }

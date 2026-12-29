@@ -1,0 +1,82 @@
+export const metadata = {
+  title: "Connect a wallet",
+};
+
+# Connect a wallet
+
+Etherlink EVM works with wallets that support custom EVM networks, including MetaMask, Rabby, Coinbase Wallet, Temple, and others listed in the official wallet docs. This page connects an injected browser wallet with wagmi and switches it to Shadownet.
+
+## Network values
+
+Use these Shadownet values from the official network information page if a wallet asks you to add the network by hand:
+
+| Parameter | Value |
+| --- | --- |
+| Network name | Etherlink Shadownet Testnet |
+| RPC URL | `https://node.shadownet.etherlink.com` |
+| Chain id | `127823` |
+| Currency symbol | `XTZ` |
+| Block explorer | `https://shadownet.explorer.etherlink.com` |
+
+Mainnet uses chain id `42793` and RPC URL `https://node.mainnet.etherlink.com`.
+
+## Steps
+
+1. Finish [Set up a Next.js app for Etherlink](/tutorial/etherlink-setup).
+
+2. Add a connect button. wagmi 3 exposes the current connection through `useConnection`. `useConnect` starts the wallet prompt.
+
+```tsx
+"use client";
+
+import { useConnect, useConnection, useDisconnect, useSwitchChain } from "wagmi";
+import { injected } from "wagmi/connectors";
+
+const SHADOWNET_CHAIN_ID = 127823;
+
+export function ConnectWallet() {
+  const connection = useConnection();
+  const connect = useConnect();
+  const disconnect = useDisconnect();
+  const switchChain = useSwitchChain();
+
+  if (connection.status === "connected") {
+    return (
+      <div>
+        <p>Connected: {connection.address}</p>
+        <p>Wallet chain id: {connection.chainId}</p>
+        {connection.chainId !== SHADOWNET_CHAIN_ID ? (
+          <button
+            type="button"
+            onClick={() => switchChain.mutate({ chainId: SHADOWNET_CHAIN_ID })}
+          >
+            Switch to Shadownet
+          </button>
+        ) : (
+          <p>Wallet is on Etherlink Shadownet.</p>
+        )}
+        <button type="button" onClick={() => disconnect.mutate()}>
+          Disconnect
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => connect.mutate({ connector: injected() })}
+    >
+      Connect wallet
+    </button>
+  );
+}
+```
+
+3. Open the page in a browser that has an EVM wallet extension. Click **Connect wallet**, approve the prompt, then switch to Shadownet if the wallet is on another chain.
+
+4. If you want testnet XTZ later, use the Shadownet faucet. Connecting and reading chain data does not require funds.
+
+You can try the same connect and switch flow on the [live demo](/demo).
+
+<DocsLink href="https://docs.etherlink.com/evm/get-started/using-your-wallet" />

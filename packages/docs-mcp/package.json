@@ -1,0 +1,32 @@
+{
+  "name": "tezos-dev-kit-docs-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for public Tezos and Etherlink developer docs",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "tezos-dev-kit-docs-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "README.md"
+  ],
+  "scripts": {
+    "build:index": "tsx scripts/build-index.ts",
+    "build": "npm run build:index && tsc -p tsconfig.json",
+    "start": "tsx src/index.ts",
+    "example": "tsx scripts/example-queries.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test ../../tests/search.test.ts ../../tests/urls.test.ts ../../tests/mcp-tools.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.23.18",
+    "typescript": "^5"
+  }
+}

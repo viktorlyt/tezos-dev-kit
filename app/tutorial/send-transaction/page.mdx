@@ -1,0 +1,57 @@
+export const metadata = {
+  title: "Send a transaction on Shadownet",
+};
+
+# Send a transaction on Shadownet
+
+This page sends a small amount of XTZ on Etherlink Shadownet from a connected browser wallet. The public demo on this site stays read-only. Sending a transaction needs a funded Shadownet account.
+
+## What the official docs say
+
+- Etherlink EVM supports `eth_sendRawTransaction`.
+- The public RPC endpoint does **not** support `eth_sendTransaction`.
+- Wallets and libraries sign the transaction first, then broadcast the signed payload.
+- The Shadownet faucet can send testnet XTZ to a connected wallet.
+
+In a wagmi app, `useSendTransaction` asks the wallet to sign. The wallet then submits the signed transaction. That is different from posting `eth_sendTransaction` to `https://node.shadownet.etherlink.com`.
+
+## Steps
+
+1. Connect a wallet and switch to Shadownet, as described in [Connect a wallet](/tutorial/connect-wallet).
+
+2. Get Shadownet XTZ from [the faucet](https://shadownet.faucet.etherlink.com/). The faucet currently gives a fixed amount once every 24 hours.
+
+3. Send a small transfer with wagmi. Replace the example recipient with an address you control.
+
+```tsx
+"use client";
+
+import { parseEther } from "viem";
+import { useSendTransaction } from "wagmi";
+
+export function SendXtz() {
+  const send = useSendTransaction();
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        send.mutate({
+          to: "0x46899d4FA5Ba90E3ef3B7aE8aae053C662c1Ca1d",
+          value: parseEther("0.001"),
+        })
+      }
+    >
+      Send 0.001 XTZ
+    </button>
+  );
+}
+```
+
+The recipient above is the second account used in the official ERC-20 examples. Use your own address when you try this.
+
+4. Confirm the transaction in the wallet. After it is included, open the hash on the [Shadownet explorer](https://shadownet.explorer.etherlink.com).
+
+5. If the wallet reports a fee problem, the official docs note that gas prices can move and that wallets may need a higher fee or a speed-up. Catch send errors in the UI so a failed transaction is visible.
+
+<DocsLink href="https://docs.etherlink.com/evm/developing/transactions" />

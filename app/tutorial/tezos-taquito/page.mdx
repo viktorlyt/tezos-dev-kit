@@ -1,0 +1,57 @@
+export const metadata = {
+  title: "Tezos L1 with Taquito (short)",
+};
+
+# Tezos L1 with Taquito (short)
+
+Tezos layer 1 is a separate network from Etherlink EVM. Taquito is the TypeScript library that the official Tezos docs use to read chain data and submit operations. This short page only reads the current head block level. It does not need a wallet or tez.
+
+## Steps
+
+1. Create a small TypeScript project and install Taquito.
+
+```bash
+mkdir tezos-taquito-example
+cd tezos-taquito-example
+npm init -y
+npm install @taquito/taquito
+npm install -D typescript tsx
+```
+
+2. Point Taquito at a public Shadownet RPC. The official Taquito page uses `https://rpc.shadownet.teztnets.com`.
+
+```ts
+import { TezosToolkit } from "@taquito/taquito";
+
+const Tezos = new TezosToolkit("https://rpc.shadownet.teztnets.com");
+```
+
+3. Read the head block header and print its level. Taquito's RPC client defaults to the head block when you omit a block id.
+
+```ts
+import { TezosToolkit } from "@taquito/taquito";
+
+async function main() {
+  const Tezos = new TezosToolkit("https://rpc.shadownet.teztnets.com");
+  const header = await Tezos.rpc.getBlockHeader();
+  console.log("Tezos Shadownet head level:", header.level);
+}
+
+main().catch((error) => {
+  console.error("Could not read the Tezos head block.");
+  console.error(error);
+  process.exitCode = 1;
+});
+```
+
+4. Run the script.
+
+```bash
+npx tsx read-head.ts
+```
+
+The same script lives in this repo at `templates/tezos-taquito-example`.
+
+For wallet connection on Tezos L1, the official docs use Taquito with octez.connect (`BeaconWallet`). That flow is outside this short proof of concept.
+
+<DocsLink href="https://docs.tezos.com/dApps/taquito" />

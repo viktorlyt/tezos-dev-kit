@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# tezos-dev-kit
 
-## Getting Started
+A small open-source kit that helps TypeScript and Next.js developers start building on Etherlink and Tezos.
 
-First, run the development server:
+Live demo: `<LIVE_DEMO_URL>`
+
+Repository: `<REPO_URL>` (replace the placeholder in [`lib/site.ts`](lib/site.ts))
+
+## What this proof of concept includes
+
+- A Next.js site with a short tutorial, a read-only Etherlink Shadownet demo, an MCP explainer, and an about page
+- `templates/etherlink-nextjs`: Next.js + wagmi + viem, wallet connect, counter read, and counter write
+- `templates/tezos-taquito-example`: a TypeScript script that reads the Tezos L1 head block level
+- `packages/docs-mcp`: a read-only stdio MCP server that searches the public Tezos and Etherlink docs and always returns the source link
+
+## What is planned
+
+The grant proposal is for turning this proof of concept into a full kit over 6 months:
+
+- A full tutorial path for Etherlink with wagmi and viem
+- A full tutorial path for Tezos L1 with Taquito
+- Starter examples for minting tokens and NFTs and accepting payments
+- An npm release of the docs MCP server
+
+`docs/proposal.pdf` may be added later.
+
+## Run the site locally
+
+No environment variables are required.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site is the Next.js app at the repository root. If Vercel detects more than one project, choose the root Next.js app.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run the docs MCP server
 
-## Learn More
+The MCP server runs locally over stdio. It is not hosted on Vercel.
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm install --prefix packages/docs-mcp
+npm run build:index --prefix packages/docs-mcp
+npm run example --prefix packages/docs-mcp
+npm run mcp
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If the docs download fails, the build writes a small bundled sample and marks it as sample data.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Cursor
 
-## Deploy on Vercel
+Add this to `.cursor/mcp.json` in a local checkout:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```json
+{
+  "mcpServers": {
+    "tezos-docs": {
+      "command": "npx",
+      "args": ["-y", "tsx", "packages/docs-mcp/src/index.ts"]
+    }
+  }
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Claude Desktop
+
+Add this to `claude_desktop_config.json` and use an absolute path:
+
+```json
+{
+  "mcpServers": {
+    "tezos-docs": {
+      "command": "npx",
+      "args": ["-y", "tsx", "/absolute/path/to/tezos-dev-kit/packages/docs-mcp/src/index.ts"]
+    }
+  }
+}
+```
+
+## Use the starter templates
+
+Etherlink Next.js starter:
+
+```bash
+cd templates/etherlink-nextjs
+npm install
+npm run dev
+```
+
+See [`templates/etherlink-nextjs/README.md`](templates/etherlink-nextjs/README.md) for the counter deploy steps.
+
+Taquito example:
+
+```bash
+cd templates/tezos-taquito-example
+npm install
+npm start
+```
+
+## How this sits next to existing tools
+
+Official tutorials on [docs.tezos.com](https://docs.tezos.com/) and [docs.etherlink.com](https://docs.etherlink.com/), the community [Next.js Tezos wallet boilerplate](https://github.com/TheTezosCommunity/nextjs-tezos-wallet-boilerplate), the [docs.tezos.com AI chatbot](https://docs.tezos.com/overview/chatbot), and existing Tezos MCP servers for protocol specs and wallet actions are all useful.
+
+tezos-dev-kit adds matching Next.js paths for Etherlink with wagmi and viem and for Tezos L1 with Taquito, and brings the developer docs into the coding assistant.
+
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+## License
+
+MIT

@@ -1,0 +1,89 @@
+export const metadata = {
+  title: "Set up a Next.js app for Etherlink",
+};
+
+# Set up a Next.js app for Etherlink
+
+This page creates a Next.js App Router project and configures wagmi and viem for Etherlink Mainnet and Etherlink Shadownet. The official Etherlink docs list viem as a supported library for talking to the EVM interface.
+
+## Steps
+
+1. Create a Next.js app with TypeScript, the App Router, and Tailwind CSS.
+
+```bash
+npx create-next-app@latest etherlink-app --ts --tailwind --eslint --app --use-npm
+cd etherlink-app
+```
+
+2. Install wagmi, viem, and TanStack Query. The current wagmi release expects viem 2.x and `@tanstack/react-query` 5.
+
+```bash
+npm install wagmi viem @tanstack/react-query
+```
+
+3. Create `lib/wagmi.ts`. viem ships chain definitions for Etherlink Mainnet (`etherlink`, chain id `42793`) and Etherlink Shadownet (`etherlinkShadownetTestnet`, chain id `127823`). Those ids and the public RPC URLs match the Etherlink network information page.
+
+```ts
+import { createConfig, http } from "wagmi";
+import { injected } from "wagmi/connectors";
+import { etherlink, etherlinkShadownetTestnet } from "wagmi/chains";
+
+export const wagmiConfig = createConfig({
+  chains: [etherlinkShadownetTestnet, etherlink],
+  connectors: [injected()],
+  ssr: true,
+  transports: {
+    [etherlinkShadownetTestnet.id]: http(),
+    [etherlink.id]: http(),
+  },
+});
+```
+
+4. Wrap the app in wagmi and TanStack Query providers. In the Next.js App Router, put the providers in a Client Component.
+
+```tsx
+"use client";
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState, type ReactNode } from "react";
+import { WagmiProvider } from "wagmi";
+import { wagmiConfig } from "@/lib/wagmi";
+
+export function Providers({ children }: { children: ReactNode }) {
+  const [queryClient] = useState(() => new QueryClient());
+
+  return (
+    <WagmiProvider config={wagmiConfig}>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    </WagmiProvider>
+  );
+}
+```
+
+5. Use the providers from `app/layout.tsx`, then start the dev server.
+
+```tsx
+import { Providers } from "@/components/Providers";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
+```
+
+```bash
+npm run dev
+```
+
+The public Etherlink RPC endpoints are rate-limited. They are enough for this tutorial. For production traffic, the official docs recommend running your own node or using a commercial RPC provider.
+
+<DocsLink href="https://docs.etherlink.com/evm/getting-started" />

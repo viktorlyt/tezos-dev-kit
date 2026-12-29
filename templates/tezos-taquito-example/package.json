@@ -1,0 +1,16 @@
+{
+  "name": "tezos-taquito-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/read-head.ts"
+  },
+  "dependencies": {
+    "@taquito/taquito": "^25.2.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.18",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "etherlink-nextjs-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "compile": "hardhat compile",
+    "deploy:shadownet": "hardhat run scripts/deploy.cjs --network etherlinkShadownet"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.109.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "^2.58.16",
+    "wagmi": "^3.7.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@nomicfoundation/hardhat-ethers": "^3.1.0",
+    "ethers": "^6.15.0",
+    "hardhat": "^2.30.0",
+    "typescript": "^5"
+  }
+}
