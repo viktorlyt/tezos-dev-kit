@@ -10,32 +10,23 @@ This page uses the ERC-20 example address from the official sending-transactions
 
 ## Steps
 
-1. Create a viem public client for Shadownet.
+1. In the `etherlink-app` project from [Set up a Next.js app for Etherlink](/tutorial/etherlink-setup), install `tsx` so you can run TypeScript files directly.
+
+```bash
+npm install -D tsx
+```
+
+2. Create a `scripts` folder and save the script below as `scripts/read-token.mts`. The `.mts` extension marks the file as an ES module, which is required for top-level `await`. This keeps the Next.js `package.json` unchanged.
 
 ```ts
 import { createPublicClient, http } from "viem";
 import { etherlinkShadownetTestnet } from "viem/chains";
 
-export const publicClient = createPublicClient({
+const publicClient = createPublicClient({
   chain: etherlinkShadownetTestnet,
   transport: http(),
 });
-```
 
-2. Read the chain id and latest block number.
-
-```ts
-const chainId = await publicClient.getChainId();
-const blockNumber = await publicClient.getBlockNumber();
-
-console.log({ chainId, blockNumber });
-```
-
-`getChainId()` should return `127823` when the RPC is Etherlink Shadownet.
-
-3. Read the ERC-20 `name`, `symbol`, and `decimals` entrypoints with `eth_call`.
-
-```ts
 const erc20Abi = [
   {
     type: "function",
@@ -62,16 +53,56 @@ const erc20Abi = [
 
 const token = "0xb4cB11018194D60B452CAF92a4A656A99E7D0145";
 
-const [name, symbol, decimals] = await Promise.all([
-  publicClient.readContract({ address: token, abi: erc20Abi, functionName: "name" }),
-  publicClient.readContract({ address: token, abi: erc20Abi, functionName: "symbol" }),
-  publicClient.readContract({ address: token, abi: erc20Abi, functionName: "decimals" }),
-]);
+try {
+  const chainId = await publicClient.getChainId();
+  const blockNumber = await publicClient.getBlockNumber();
+  console.log({ chainId, blockNumber });
 
-console.log({ name, symbol, decimals });
+  const [name, symbol, decimals] = await Promise.all([
+    publicClient.readContract({ address: token, abi: erc20Abi, functionName: "name" }),
+    publicClient.readContract({ address: token, abi: erc20Abi, functionName: "symbol" }),
+    publicClient.readContract({ address: token, abi: erc20Abi, functionName: "decimals" }),
+  ]);
+  console.log({ name, symbol, decimals });
+} catch (error) {
+  console.error("Could not read Etherlink Shadownet.", error);
+  process.exitCode = 1;
+}
 ```
 
-4. If the public RPC is unavailable, catch the error and show a message. Do not assume the request will always succeed; the public endpoints are rate-limited.
+`getChainId()` should return `127823` when the RPC is Etherlink Shadownet. `readContract` uses `eth_call` to read the token's `name`, `symbol`, and `decimals`. The `catch` block reports a failure, which matters because the public endpoints are rate-limited.
+
+3. Run the script from the project root. The output appears in the terminal.
+
+```bash
+npx tsx scripts/read-token.mts
+```
+
+4. To show the same data in the app, read the contract with wagmi's `useReadContract` hook. Save this component as `components/TokenName.tsx`.
+
+```tsx
+"use client";
+
+import { erc20Abi } from "viem";
+import { useReadContract } from "wagmi";
+
+export function TokenName() {
+  const token = useReadContract({
+    address: "0xb4cB11018194D60B452CAF92a4A656A99E7D0145",
+    abi: erc20Abi,
+    functionName: "name",
+    chainId: 127823,
+  });
+
+  if (token.isError) {
+    return <p>Could not read the token.</p>;
+  }
+
+  return <p>Token: {token.data ?? "Loading…"}</p>;
+}
+```
+
+5. Render it from `app/page.tsx` by importing `TokenName` from `@/components/TokenName` and adding `<TokenName />` inside the page's `<main>` element.
 
 The [live demo](/demo) reads the Shadownet chain id and latest block number from the same public RPC.
 

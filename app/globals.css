@@ -24,6 +24,8 @@
   --color-muted: var(--muted);
   --color-teal: var(--teal);
   --color-sand: var(--sand);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
   --font-sans: var(--font-source-sans);
   --font-serif: var(--font-fraunces);
   --font-mono: var(--font-plex-mono);
@@ -50,8 +52,10 @@ body {
   font-family: var(--font-source-sans), "Source Sans 3", sans-serif;
 }
 
-a {
-  color: inherit;
+@layer base {
+  a {
+    color: inherit;
+  }
 }
 
 img,
@@ -119,7 +123,23 @@ article {
 .prose-kit ul,
 .prose-kit ol {
   margin: 0 0 1.25rem;
-  padding-left: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose-kit ol {
+  list-style-type: decimal;
+}
+
+.prose-kit ul {
+  list-style-type: disc;
+}
+
+.prose-kit li + li {
+  margin-top: 0.5rem;
+}
+
+.prose-kit li::marker {
+  color: var(--teal);
 }
 
 .prose-kit a {
@@ -154,12 +174,45 @@ article {
   white-space: nowrap;
 }
 
+@media (max-width: 767px) {
+  .prose-kit table {
+    display: table;
+    table-layout: fixed;
+  }
+
+  .prose-kit th,
+  .prose-kit td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .prose-kit th:first-child,
+  .prose-kit td:first-child {
+    width: 34%;
+  }
+}
+
 .code-block {
-  position: relative;
   margin: 0 0 1.25rem;
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
+  background: #0b100e;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem 0.45rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--ink-soft);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 
 .code-block pre {
@@ -167,10 +220,7 @@ article {
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
-  background: #0b100e;
-  border: 1px solid var(--line);
-  border-radius: 0.9rem;
-  padding: 1rem 4.75rem 1rem 1rem;
+  padding: 1rem;
   font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-size: 0.86rem;
   line-height: 1.6;
@@ -186,9 +236,7 @@ article {
 }
 
 .copy-button {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
+  margin-left: auto;
   border: 1px solid var(--line);
   background: rgba(16, 22, 20, 0.92);
   color: var(--text);

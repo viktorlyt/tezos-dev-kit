@@ -24,7 +24,7 @@ Mainnet uses chain id `42793` and RPC URL `https://node.mainnet.etherlink.com`.
 
 1. Finish [Set up a Next.js app for Etherlink](/tutorial/etherlink-setup).
 
-2. Add a connect button. wagmi 3 exposes the current connection through `useConnection`. `useConnect` starts the wallet prompt.
+2. Add a connect button. wagmi 3 exposes the current connection through `useConnection`. `useConnect` starts the wallet prompt. Save this component as `components/ConnectWallet.tsx`.
 
 ```tsx
 "use client";
@@ -73,9 +73,23 @@ export function ConnectWallet() {
 }
 ```
 
-3. Open the page in a browser that has an EVM wallet extension. Click **Connect wallet**, approve the prompt, then switch to Shadownet if the wallet is on another chain.
+3. Render the component from `app/page.tsx`. Replace that file's contents with this code:
 
-4. If you want testnet XTZ later, use the Shadownet faucet. Connecting and reading chain data does not require funds.
+```tsx
+import { ConnectWallet } from "@/components/ConnectWallet";
+
+export default function Home() {
+  return (
+    <main className="p-8">
+      <ConnectWallet />
+    </main>
+  );
+}
+```
+
+4. Open `http://localhost:3000` in a browser that has an EVM wallet extension. Click **Connect wallet**, approve the prompt, then switch to Shadownet if the wallet is on another chain.
+
+5. If you want testnet XTZ later, use the Shadownet faucet. Connecting and reading chain data does not require funds.
 
 You can try the same connect and switch flow on the [live demo](/demo).
 

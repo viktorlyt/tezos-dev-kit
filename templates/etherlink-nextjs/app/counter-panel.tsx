@@ -74,14 +74,17 @@ export function CounterPanel() {
             <button
               type="button"
               disabled={connection.status !== "connected" || write.isPending}
-              onClick={() =>
+              onClick={() => {
+                if (!counterAddress) {
+                  return;
+                }
                 write.mutate({
                   address: counterAddress,
                   abi: counterAbi,
                   functionName: "increment",
                   chainId: SHADOWNET_CHAIN_ID,
-                })
-              }
+                });
+              }}
             >
               Increment
             </button>

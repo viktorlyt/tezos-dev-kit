@@ -20,3 +20,13 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: npm ci
+        working-directory: templates/etherlink-nextjs
+      - run: npm run build
+        working-directory: templates/etherlink-nextjs
+      - run: npm run compile
+        working-directory: templates/etherlink-nextjs
+      - run: npm ci
+        working-directory: templates/tezos-taquito-example
+      - run: npx tsc --noEmit
+        working-directory: templates/tezos-taquito-example

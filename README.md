@@ -44,12 +44,13 @@ The MCP server runs locally over stdio. It is not hosted on Vercel.
 ```bash
 npm install
 npm install --prefix packages/docs-mcp
-npm run build:index --prefix packages/docs-mcp
 npm run example --prefix packages/docs-mcp
 npm run mcp
 ```
 
-If the docs download fails, the build writes a small bundled sample and marks it as sample data.
+The repository already includes a docs index in `packages/docs-mcp/data/index.json`. Rebuilding it is optional. To refresh it, run `npm run build:index`.
+
+If a refresh fails and a valid live index already exists, the existing index is kept. If there is no usable live index, the build writes a small bundled sample and marks it as sample data.
 
 ### Cursor
 
@@ -110,6 +111,8 @@ tezos-dev-kit adds matching Next.js paths for Etherlink with wagmi and viem and 
 ## Checks
 
 ```bash
+npm install
+npm install --prefix packages/docs-mcp
 npm run typecheck
 npm run lint
 npm test

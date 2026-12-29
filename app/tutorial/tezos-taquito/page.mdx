@@ -18,7 +18,7 @@ npm install @taquito/taquito
 npm install -D typescript tsx
 ```
 
-2. Point Taquito at a public Shadownet RPC. The official Taquito page uses `https://rpc.shadownet.teztnets.com`.
+2. Point Taquito at a public Shadownet RPC. The official Taquito page uses `https://rpc.shadownet.teztnets.com`. This connection setup is the first part of `read-head.ts`, the full script you save in the next step:
 
 ```ts
 import { TezosToolkit } from "@taquito/taquito";
@@ -26,7 +26,7 @@ import { TezosToolkit } from "@taquito/taquito";
 const Tezos = new TezosToolkit("https://rpc.shadownet.teztnets.com");
 ```
 
-3. Read the head block header and print its level. Taquito's RPC client defaults to the head block when you omit a block id.
+3. Read the head block header and print its level. Taquito's RPC client defaults to the head block when you omit a block id. Save this full script as `read-head.ts` in the project folder.
 
 ```ts
 import { TezosToolkit } from "@taquito/taquito";
@@ -44,7 +44,7 @@ main().catch((error) => {
 });
 ```
 
-4. Run the script.
+4. Run the script from the same folder. The result prints in the terminal, so there is no component to render.
 
 ```bash
 npx tsx read-head.ts

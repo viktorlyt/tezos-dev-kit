@@ -101,13 +101,20 @@ export default function McpPage() {
       <StaticCodeBlock code={CLAUDE_CONFIG} language="json" />
 
       <h2>Run it locally</h2>
+      <p>
+        The repository already includes a docs index, so you can start the
+        server right after installing dependencies.
+      </p>
       <StaticCodeBlock
         code={`npm install
 npm install --prefix packages/docs-mcp
-npm run build:index
 npm run mcp`}
         language="bash"
       />
+      <p>
+        Rebuilding the index is optional. Run <code>npm run build:index</code>{" "}
+        if you want to refresh it from the public docs.
+      </p>
       <p>
         After the package is published to npm, the planned command is{" "}
         <code>npx tezos-dev-kit-docs-mcp</code>. Until then, run it from this

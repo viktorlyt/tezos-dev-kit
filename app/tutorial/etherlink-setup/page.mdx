@@ -8,6 +8,8 @@ This page creates a Next.js App Router project and configures wagmi and viem for
 
 ## Steps
 
+Run the shell commands in a terminal. Save each TypeScript snippet in the file named above it.
+
 1. Create a Next.js app with TypeScript, the App Router, and Tailwind CSS.
 
 ```bash
@@ -39,7 +41,7 @@ export const wagmiConfig = createConfig({
 });
 ```
 
-4. Wrap the app in wagmi and TanStack Query providers. In the Next.js App Router, put the providers in a Client Component.
+4. Wrap the app in wagmi and TanStack Query providers. In the Next.js App Router, put the providers in a Client Component. Save this file as `components/Providers.tsx`.
 
 ```tsx
 "use client";
@@ -60,15 +62,17 @@ export function Providers({ children }: { children: ReactNode }) {
 }
 ```
 
-5. Use the providers from `app/layout.tsx`, then start the dev server.
+5. Replace the contents of `app/layout.tsx` with this code. Keep the `./globals.css` import so Tailwind styles still load. Wrapping `children` in `Providers` makes wagmi available to every page.
 
 ```tsx
+import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
+import "./globals.css";
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <html lang="en">
@@ -80,9 +84,13 @@ export default function RootLayout({
 }
 ```
 
+Start the dev server:
+
 ```bash
 npm run dev
 ```
+
+The home page still shows the default Next.js content. In the next lessons, you will save components in the `components` folder and render them from `app/page.tsx`.
 
 The public Etherlink RPC endpoints are rate-limited. They are enough for this tutorial. For production traffic, the official docs recommend running your own node or using a commercial RPC provider.
 

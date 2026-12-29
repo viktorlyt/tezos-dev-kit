@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SAMPLE_INDEX } from "../src/sample-index.js";
@@ -230,8 +230,27 @@ async function buildLiveIndex(): Promise<DocsIndex> {
   };
 }
 
+function readExistingLiveIndex(path: string): DocsIndex | null {
+  try {
+    const parsed = JSON.parse(readFileSync(path, "utf8")) as Partial<DocsIndex>;
+    if (
+      parsed.sample === false &&
+      Array.isArray(parsed.pages) &&
+      parsed.pages.length > 0 &&
+      Array.isArray(parsed.sections) &&
+      parsed.sections.length > 0
+    ) {
+      return parsed as DocsIndex;
+    }
+  } catch {
+    // Missing or unreadable index.
+  }
+  return null;
+}
+
 async function main() {
   mkdirSync(dataDir, { recursive: true });
+  const indexPath = join(dataDir, "index.json");
   let index: DocsIndex;
 
   try {
@@ -241,6 +260,13 @@ async function main() {
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+    const existing = readExistingLiveIndex(indexPath);
+    if (existing) {
+      console.error(
+        `Docs refresh failed (${message}). Keeping the existing live index from ${existing.generatedAt} with ${existing.pages.length} pages.`,
+      );
+      return;
+    }
     console.error(`Docs download failed (${message}). Writing SAMPLE DATA index.`);
     index = {
       ...SAMPLE_INDEX,
@@ -249,7 +275,7 @@ async function main() {
     };
   }
 
-  writeFileSync(join(dataDir, "index.json"), JSON.stringify(index));
+  writeFileSync(indexPath, JSON.stringify(index));
   writeFileSync(
     join(dataDir, "STATUS.txt"),
     index.sample

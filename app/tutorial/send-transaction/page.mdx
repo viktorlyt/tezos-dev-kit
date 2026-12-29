@@ -21,7 +21,7 @@ In a wagmi app, `useSendTransaction` asks the wallet to sign. The wallet then su
 
 2. Get Shadownet XTZ from [the faucet](https://shadownet.faucet.etherlink.com/). The faucet currently gives a fixed amount once every 24 hours.
 
-3. Send a small transfer with wagmi. Replace the example recipient with an address you control.
+3. Send a small transfer with wagmi. Save this component as `components/SendXtz.tsx` and replace the example recipient with an address you control.
 
 ```tsx
 "use client";
@@ -33,25 +33,57 @@ export function SendXtz() {
   const send = useSendTransaction();
 
   return (
-    <button
-      type="button"
-      onClick={() =>
-        send.mutate({
-          to: "0x46899d4FA5Ba90E3ef3B7aE8aae053C662c1Ca1d",
-          value: parseEther("0.001"),
-        })
-      }
-    >
-      Send 0.001 XTZ
-    </button>
+    <div>
+      <button
+        type="button"
+        disabled={send.isPending}
+        onClick={() =>
+          send.mutate({
+            chainId: 127823,
+            to: "0x46899d4FA5Ba90E3ef3B7aE8aae053C662c1Ca1d",
+            value: parseEther("0.001"),
+          })
+        }
+      >
+        Send 0.001 XTZ
+      </button>
+      {send.error ? <p role="alert">{send.error.message}</p> : null}
+      {send.data ? (
+        <a
+          href={`https://shadownet.explorer.etherlink.com/tx/${send.data}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          View transaction {send.data}
+        </a>
+      ) : null}
+    </div>
   );
 }
 ```
 
 The recipient above is the second account used in the official ERC-20 examples. Use your own address when you try this.
 
-4. Confirm the transaction in the wallet. After it is included, open the hash on the [Shadownet explorer](https://shadownet.explorer.etherlink.com).
+`chainId: 127823` ties the transfer to Shadownet, so it fails if the wallet is on another network.
 
-5. If the wallet reports a fee problem, the official docs note that gas prices can move and that wallets may need a higher fee or a speed-up. Catch send errors in the UI so a failed transaction is visible.
+4. Render `SendXtz` next to `ConnectWallet` in `app/page.tsx`:
+
+```tsx
+import { ConnectWallet } from "@/components/ConnectWallet";
+import { SendXtz } from "@/components/SendXtz";
+
+export default function Home() {
+  return (
+    <main className="p-8">
+      <ConnectWallet />
+      <SendXtz />
+    </main>
+  );
+}
+```
+
+5. Click **Send 0.001 XTZ** and confirm the transaction in the wallet. Then open the transaction link to see it on the [Shadownet explorer](https://shadownet.explorer.etherlink.com).
+
+6. If the wallet reports a fee problem, the official docs note that gas prices can move and that wallets may need a higher fee or a speed-up. The component shows `send.error` so a failed transaction is visible.
 
 <DocsLink href="https://docs.etherlink.com/evm/developing/transactions" />

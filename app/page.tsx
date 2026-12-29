@@ -34,7 +34,7 @@ export default function HomePage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/tutorial"
-          className="rounded-full bg-teal px-5 py-2.5 font-medium text-ink"
+          className="rounded-full bg-teal px-5 py-2.5 font-medium text-[#101614]"
         >
           Start the tutorial
         </Link>
